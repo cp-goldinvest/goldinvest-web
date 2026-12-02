@@ -242,6 +242,13 @@ export default async function ZlatnePolugePage() {
             imageScale: 0.9,
           },
           {
+            img: "/images/brands/heimerle-meule.webp",
+            title: "Heimerle + Meule",
+            origin: "Nemačka",
+            text: "Tradicija od 1845. godine. Rafinerija iz Pforzheima, nemačkog centra za plemenite metale, nalazi se na LBMA Good Delivery listi. Njihove poluge od 50g i 100g dolaze u sigurnosnom blisteru sa sertifikatom i serijskim brojem.",
+            imageScale: 0.85,
+          },
+          {
             img: "/images/brands/logo-royal-mint.webp",
             title: "The Royal Mint (Kraljevska kovnica)",
             origin: "Velika Britanija",

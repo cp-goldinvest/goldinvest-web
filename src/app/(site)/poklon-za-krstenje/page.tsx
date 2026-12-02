@@ -302,6 +302,13 @@ export default async function PoklonaZaKrstenjiePage() {
             imageScale: 0.9,
           },
           {
+            img: "/images/brands/heimerle-meule.webp",
+            title: "Heimerle + Meule",
+            origin: "Nemačka",
+            text: "Nemačka rafinerija iz Pforzheima sa tradicijom od 1845. godine i LBMA sertifikatom. Pločice od 2g i 5g dolaze u elegantnom crnom blisteru sa sertifikatom - poklon koji izgleda svečano i čuva vrednost.",
+            imageScale: 0.85,
+          },
+          {
             img: "/images/brands/logo-royal-mint.webp",
             title: "Austrijska kovnica",
             origin: "Austrija",

@@ -183,6 +183,10 @@ const WEIGHT_CONFIGS: Record<string, WeightConfig> = {
             body: "Nemačka rafinerija C. Hafner kuje pločice isključivo od recikliranog zlata, što ih čini posebno privlačnim za kupce koji vode računa o etičkom poreklu metala. Pločica od 2g pakuje se u karakteristični tamni blister sa hologramom - elegantan i upečatljiv i kao poklon.",
           },
           {
+            title: "Heimerle + Meule 2g - Nemačka",
+            body: "Nemačka rafinerija Heimerle + Meule iz Pforzheima kuje zlato još od 1845. godine i nalazi se na LBMA 'Good Delivery' listi. Pločica od 2g dolazi u elegantnom crnom blisteru sa sertifikatom i serijskim brojem - dostojanstven poklon i pristupačan početak štednje u nemačkom zlatu.",
+          },
+          {
             title: "The Royal Mint 2g - Velika Britanija",
             body: "Zvanična britanska kovnica, jedna od najstarijih na svetu, nudi pločice od 2g sa prepoznatljivim ikonografskim dizajnom. Dolaze u sigurnosnom blisteru i nose autoritet britanske državne institucije - idealne i za kolekcionare i za investitore.",
           },
@@ -277,6 +281,10 @@ const WEIGHT_CONFIGS: Record<string, WeightConfig> = {
           {
             title: "C. Hafner 5g - Nemačka",
             body: "Nemačka rafinerija C. Hafner sa tradicijom od 170+ godina kuje pločice isključivo od recikliranog zlata. Pločica od 5g dolazi u elegantnom tamnom blisteru sa hologramom. Posebno popularna među kupcima koji cene etičko poreklo metala uz vrhunski nemački kvalitet.",
+          },
+          {
+            title: "Heimerle + Meule 5g - Nemačka",
+            body: "Heimerle + Meule je jedna od najstarijih nemačkih rafinerija, aktivna od 1845. godine u Pforzheimu, i član LBMA 'Good Delivery' liste. Pločica od 5g dolazi u crnom sigurnosnom blisteru sa sertifikatom - pouzdan nemački kvalitet uz konkurentnu cenu po gramu.",
           },
           {
             title: "The Royal Mint 5g - Velika Britanija",
@@ -375,6 +383,10 @@ const WEIGHT_CONFIGS: Record<string, WeightConfig> = {
             body: "C. Hafner je prestižna nemačka rafinerija sa tradicijom od preko 170 godina. Njihove pločice su posebno cenjene jer dolaze isključivo od recikliranog zlata - besprekorna izrada (999,9) uz nulti negativan uticaj na životnu sredinu. Pakuju se u elegantne, tamne blister sertifikate.",
           },
           {
+            title: "Heimerle + Meule 10g - Nemačka",
+            body: "Rafinerija Heimerle + Meule iz Pforzheima ima tradiciju dugu od 1845. godine i LBMA 'Good Delivery' status. Pločica od 10g nosi jasno istaknutu gramažu, čistoću 999,9 i serijski broj, a pakuje se u elegantan crni blister koji je ujedno i sertifikat autentičnosti.",
+          },
+          {
             title: "The Royal Mint Britannia 10g - Britanija",
             body: "Zvanična državna kovnica Velike Britanije nudi pločicu koja je pravo umetničko delo. Na njoj se nalazi prepoznatljivi motiv 'Britanije' - simbola britanske pomorske moći. Dolazi u sigurnosnom blisteru i često je prvi izbor kolekcionara.",
           },
@@ -469,6 +481,10 @@ const WEIGHT_CONFIGS: Record<string, WeightConfig> = {
           {
             title: "C. Hafner 20g - Nemačka",
             body: "Nemačka rafinerija C. Hafner sa 170 godina tradicije kuje pločice isključivo od recikliranog zlata. Format od 20g je jedan od njihovih najtraženijih - dolazi u karakterističnom tamnom blisteru sa hologramom i kombinuje etičko poreklo sa besprekornom izradom.",
+          },
+          {
+            title: "Heimerle + Meule 20g - Nemačka",
+            body: "Heimerle + Meule, nemačka rafinerija osnovana 1845. godine u Pforzheimu, nalazi se na LBMA 'Good Delivery' listi. Pločica od 20g dolazi u crnom sigurnosnom blisteru sa sertifikatom i serijskim brojem - ozbiljan investicioni format sa tradicijom dugom skoro dva veka.",
           },
           {
             title: "The Royal Mint 20g - Velika Britanija",

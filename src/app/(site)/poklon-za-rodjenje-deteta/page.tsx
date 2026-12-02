@@ -420,6 +420,13 @@ export default async function PoklonaZaRodjenjePage() {
             imageScale: 0.9,
           },
           {
+            img: "/images/brands/heimerle-meule.webp",
+            title: "Heimerle + Meule",
+            origin: "Nemačka",
+            text: "Jedna od najstarijih nemačkih rafinerija, osnovana 1845. godine u Pforzheimu, sa LBMA Good Delivery statusom. Pločice dolaze u elegantnom crnom blisteru sa sertifikatom i serijskim brojem - svečan poklon trajne vrednosti.",
+            imageScale: 0.85,
+          },
+          {
             img: "/images/brands/logo-royal-mint.webp",
             title: "Austrijska kovnica",
             origin: "Austrija",

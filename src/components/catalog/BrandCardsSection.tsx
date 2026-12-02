@@ -23,6 +23,7 @@ export function mapBrandsToLogos(brands: { title: string; body: string }[]): Bra
 
     let img = "/images/brands/argor-heraeus.webp";
     let origin = "-";
+    let imageScale: number | undefined;
 
     if (lower.includes("argor")) {
       img = "/images/brands/argor-heraeus.webp";
@@ -30,6 +31,10 @@ export function mapBrandsToLogos(brands: { title: string; body: string }[]): Bra
     } else if (lower.includes("hafner")) {
       img = "/images/brands/c-hafner.webp";
       origin = "Nemačka";
+    } else if (lower.includes("heimerle")) {
+      img = "/images/brands/heimerle-meule.webp";
+      origin = "Nemačka";
+      imageScale = 0.85;
     } else if (lower.includes("royal mint") || lower.includes("britannia")) {
       img = "/images/brands/logo-royal-mint.webp";
       origin = "Britanija";
@@ -38,7 +43,7 @@ export function mapBrandsToLogos(brands: { title: string; body: string }[]): Bra
     const left = rawTitle.split("-")[0]?.trim() ?? rawTitle.trim();
     const cleanedTitle = left.replace(/\s*\d+\s*g\s*$/i, "").trim() || left;
 
-    return { img, title: cleanedTitle, origin, text: b.body };
+    return { img, title: cleanedTitle, origin, text: b.body, imageScale };
   });
 }
 
@@ -76,7 +81,11 @@ export function BrandCardsSection({ title, description, brands }: Props) {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+        <div
+          className={`grid grid-cols-1 gap-6 ${
+            brands.length === 4 ? "sm:grid-cols-2 lg:grid-cols-4" : "sm:grid-cols-3"
+          }`}
+        >
           {brands.map((b) => (
             <div
               key={b.title}

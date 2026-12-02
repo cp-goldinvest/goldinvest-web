@@ -218,6 +218,13 @@ export default async function ZlatnePlocicePage() {
             imageScale: 0.9,
           },
           {
+            img: "/images/brands/heimerle-meule.webp",
+            title: "Heimerle + Meule",
+            origin: "Nemačka",
+            text: "Rafinerija iz Pforzheima osnovana 1845. godine, jedna od najstarijih u Nemačkoj i član LBMA Good Delivery liste. Pločice dolaze u elegantnom crnom blisteru sa sertifikatom - tradicionalni nemački kvalitet po povoljnoj ceni.",
+            imageScale: 0.85,
+          },
+          {
             img: "/images/brands/logo-royal-mint.webp",
             title: "The Royal Mint",
             origin: "Velika Britanija",

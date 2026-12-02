@@ -72,6 +72,11 @@ const BRAND_HAFNER = (weight: string) => ({
   body: "Nemačka rafinerija C. Hafner sa tradicijom od preko 170 godina kuje poluge isključivo od recikliranog zlata - bez negativnog uticaja na životnu sredinu. Besprekoran nemački kvalitet (999,9), elegantno blister pakovanje sa hologramom i etički lanac nabavke metala.",
 });
 
+const BRAND_HEIMERLE = (weight: string) => ({
+  title: `Heimerle + Meule ${weight} - Nemačka`,
+  body: "Heimerle + Meule iz Pforzheima, osnovana 1845. godine, jedna je od najstarijih nemačkih rafinerija i nalazi se na LBMA 'Good Delivery' listi. Poluge finoće 999,9 dolaze u elegantnom crnom sigurnosnom blisteru sa sertifikatom i serijskim brojem - tradicionalni nemački kvalitet uz konkurentnu premiju.",
+});
+
 const BRAND_ROYALMINT = (weight: string) => ({
   title: `The Royal Mint ${weight} - Britanija`,
   body: "The Royal Mint je britanska kraljevska kovnica s više od 1.100 godina tradicije - jedna od najstarijih i najcenjenijih institucija u svetu plemenitih metala. Njihove poluge nose LBMA 'Good Delivery' status, izrađene su od recikliranog zlata i dolaze u elegantnom sigurnosnom pakovanju prepoznatljivom na svim tržištima.",
@@ -206,6 +211,7 @@ const WEIGHT_CONFIGS: Record<string, WeightConfig> = {
         cards: [
           BRAND_ARGOR("50g"),
           BRAND_HAFNER("50g"),
+          BRAND_HEIMERLE("50g"),
           BRAND_ROYALMINT("50g"),
         ],
       },
@@ -276,6 +282,7 @@ const WEIGHT_CONFIGS: Record<string, WeightConfig> = {
         cards: [
           BRAND_ARGOR("100g"),
           BRAND_HAFNER("100g"),
+          BRAND_HEIMERLE("100g"),
           BRAND_ROYALMINT("100g"),
         ],
       },
