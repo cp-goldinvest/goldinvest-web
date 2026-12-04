@@ -23,6 +23,7 @@ const BREADCRUMBS = [
   { label: "Politika privatnosti", href: "/politika-privatnosti" },
 ];
 
+// TODO: pregled advokata (dopune iz Evolio tracking paketa, decembar 2026).
 const SECTIONS = [
   {
     title: "1. Ko smo mi",
@@ -31,7 +32,20 @@ const SECTIONS = [
 Za sva pitanja u vezi sa zaštitom ličnih podataka možete nas kontaktirati na: info@goldinvest.rs`,
   },
   {
-    title: "2. Koji podaci se prikupljaju",
+    title: "2. Rukovalac podacima",
+    content: `Rukovalac vašim podacima je:
+
+GOLD INVEST 9999 d.o.o.
+Adresa: Džordža Vašingtona 3, 11000 Beograd
+PIB: 115503423
+Matični broj: 22167294
+E-mail: info@goldinvest.rs
+Telefon: 061/426-4129
+
+Lice za zaštitu podataka o ličnosti nije određeno. Za sva pitanja u vezi sa obradom podataka obratite nam se na info@goldinvest.rs.`,
+  },
+  {
+    title: "3. Koji podaci se prikupljaju",
     content: `Prikupljamo isključivo podatke koje nam dobrovoljno dostavite:
 
 - Ime i prezime
@@ -39,34 +53,62 @@ Za sva pitanja u vezi sa zaštitom ličnih podataka možete nas kontaktirati na:
 - E-mail adresa
 - Sadržaj poruke (putem kontakt forme)
 
-Ne prikupljamo podatke o platnim karticama niti druge finansijske informacije putem sajta.`,
+Ne prikupljamo podatke o platnim karticama niti druge finansijske informacije putem sajta.
+
+Pored podataka iz forme, uz upit beležimo i podatke o izvoru posete: odakle ste došli na sajt (npr. Google pretraga, oglas ili link sa drugog sajta), oznake kampanje iz linka i stranicu na koju ste prvo stigli. Ako ste dozvolili analitičke kolačiće, ovi podaci se pamte do 90 dana. Naši pružaoci usluga za rad i bezbednost sajta vode i tehničke logove (npr. IP adresa i vreme pristupa).`,
   },
   {
-    title: "3. Svrha obrade podataka",
+    title: "4. Svrha obrade podataka",
     content: `Vaše podatke koristimo isključivo za:
 
 - Odgovaranje na vaše upite i realizaciju kupovine
 - Dostavu informacija o ceni zlata koje ste zatražili
 - Ispunjavanje zakonskih obaveza u skladu sa propisima Republike Srbije (npr. Zakon o sprečavanju pranja novca)
 
-Ne koristimo vaše podatke u marketinške svrhe bez vaše izričite saglasnosti.`,
+Ne koristimo vaše podatke u marketinške svrhe bez vaše izričite saglasnosti.
+
+Pored toga, podatke koristimo za:
+
+- Evidenciju upita i praćenje izvora posete, da bismo znali preko kojih kanala nas klijenti pronalaze
+- Slanje ponuda i obaveštenja e-mailom ili putem Vibera, isključivo ako ste to izabrali označavanjem polja u kontakt formi. Pristanak možete povući u svakom trenutku slanjem poruke na info@goldinvest.rs`,
   },
   {
-    title: "4. Pravni osnov obrade",
+    title: "5. Pravni osnov obrade",
     content: `Obrada vaših podataka zasniva se na:
 
 - Vašem pristanku (slanje upita putem kontakt forme)
 - Izvršenju ugovora (realizacija kupovine)
-- Zakonskoj obavezi (anti-pranje novca propisi za transakcije iznad propisanog limita)`,
+- Zakonskoj obavezi (anti-pranje novca propisi za transakcije iznad propisanog limita)
+- Legitimnom interesu (evidencija izvora upita, bezbednost sajta i tehnički logovi)`,
   },
   {
-    title: "5. Čuvanje podataka",
+    title: "6. Čuvanje podataka",
     content: `Vaše podatke čuvamo samo onoliko dugo koliko je neophodno za svrhu zbog koje su prikupljeni, ili koliko zahteva zakon. Podaci vezani za poslovne transakcije čuvaju se 10 godina u skladu sa Zakonom o računovodstvu.
 
-Podatke ne prodajemo, ne iznajmljujemo niti delimo sa trećim stranama, osim u slučajevima kada to zahteva zakon (npr. zahtev nadležnih organa).`,
+Podatke ne prodajemo, ne iznajmljujemo niti delimo sa trećim stranama, osim u slučajevima kada to zahteva zakon (npr. zahtev nadležnih organa).
+
+Rokovi čuvanja:
+- Upiti nakon kojih nije došlo do saradnje: 12 meseci od poslednjeg kontakta
+- Podaci klijenata: tokom trajanja poslovnog odnosa i u rokovima propisanim Zakonom o računovodstvu i drugim propisima
+- Tehnički logovi: do 30 dana
+- Kolačići: prema rokovima navedenim na stranici Podešavanje kolačića
+
+Pružaoci usluga navedeni u sekciji 7 nisu treće strane u smislu prethodnog stava: oni podatke obrađuju isključivo po našem nalogu i za naše potrebe.`,
   },
   {
-    title: "6. Vaša prava",
+    title: "7. Obrađivači i prenos podataka",
+    content: `Za rad sajta i obradu upita koristimo sledeće pružaoce usluga, koji podatke obrađuju isključivo po našem nalogu:
+
+- Vercel Inc.: hosting sajta
+- Supabase Inc.: baza podataka u kojoj se čuvaju upiti
+- Resend: slanje e-mail obaveštenja o upitima
+- Google Ireland Ltd. (Google Analytics): merenje posećenosti sajta, samo uz vaš pristanak za analitičke kolačiće
+- Evolio, Beograd: pružalac usluge evidencije upita i izvora posete
+
+Neki od ovih pružalaca usluga podatke obrađuju van Republike Srbije. Takav prenos se vrši na osnovu standardnih ugovornih klauzula i ugovora o obradi podataka zaključenih sa pružaocima usluga.`,
+  },
+  {
+    title: "8. Vaša prava",
     content: `U skladu sa Zakonom o zaštiti podataka o ličnosti (ZZPL), imate pravo da:
 
 - Zatražite uvid u podatke koje čuvamo o vama
@@ -78,19 +120,19 @@ Podatke ne prodajemo, ne iznajmljujemo niti delimo sa trećim stranama, osim u s
 Za ostvarivanje ovih prava pišite nam na: info@goldinvest.rs`,
   },
   {
-    title: "7. Kolačići (Cookies)",
+    title: "9. Kolačići (Cookies)",
     content: `Naš sajt koristi kolačiće radi boljeg korisničkog iskustva i analize poseta. Detaljne informacije o kolačićima koje koristimo i mogućnostima podešavanja nalaze se na stranici Podešavanje kolačića.`,
   },
   {
-    title: "8. Bezbednost podataka",
+    title: "10. Bezbednost podataka",
     content: `Primenjujemo tehničke i organizacione mere zaštite kako bismo sprečili neovlašćeni pristup, gubitak ili zloupotrebu vaših podataka. Sajt koristi HTTPS protokol za šifrovanu komunikaciju.`,
   },
   {
-    title: "9. Izmene politike",
+    title: "11. Izmene politike",
     content: `Zadržavamo pravo izmene ove Politike privatnosti. O značajnim izmenama obavešćavaćemo vas objavljivanjem ažurirane verzije na Sajtu uz navođenje datuma izmene.`,
   },
   {
-    title: "10. Kontakt",
+    title: "12. Kontakt",
     content: `Gold Invest
 E-mail: info@goldinvest.rs
 Telefon: 061/426-4129`,
@@ -131,7 +173,7 @@ export default function PolitikaPrivatnostiPage() {
               className="text-[#9D9072] mb-12"
               style={{ fontFamily: "var(--font-rethink), sans-serif", fontSize: 15 }}
             >
-              Poslednja izmena: mart 2025.
+              Poslednja izmena: 4. decembar 2026.
             </p>
 
             <div className="space-y-10">

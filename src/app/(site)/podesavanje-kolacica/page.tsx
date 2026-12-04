@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { SectionContainer } from "@/components/ui/SectionContainer";
+import { CookieSettingsButton } from "@/tracking/consent-banner";
+import { trackingTools } from "@/tracking/tracking.config";
 
 export const metadata: Metadata = {
   title: "Podešavanje kolačića | Gold Invest",
@@ -45,7 +47,17 @@ const COOKIE_TYPES = [
       "Omogućavaju sajtu da pamti vaše izbore (npr. jezička podešavanja) i pruža poboljšano, personalizovanije iskustvo. Ne prate aktivnosti na drugim sajtovima.",
     examples: "Pamćenje podešavanja prikaza",
   },
+  {
+    name: "Marketinški kolačići",
+    required: false,
+    description:
+      "Služe za merenje uspešnosti oglasa. Trenutno ih ne koristimo. Ako ih uvedemo, učitavaće se isključivo uz vaš pristanak.",
+    examples: "Trenutno se ne koriste",
+  },
 ];
+
+// TODO: pregled advokata (dopune iz Evolio tracking paketa, decembar 2026).
+const font = { fontFamily: "var(--font-rethink), sans-serif" };
 
 const SECTIONS = [
   {
@@ -111,7 +123,7 @@ export default function PodesavanjeKolacicaPage() {
               className="text-[#9D9072] mb-12"
               style={{ fontFamily: "var(--font-rethink), sans-serif", fontSize: 15 }}
             >
-              Poslednja izmena: mart 2025.
+              Poslednja izmena: 4. decembar 2026.
             </p>
 
             {/* Cookie types */}
@@ -159,6 +171,60 @@ export default function PodesavanjeKolacicaPage() {
                   </p>
                 </div>
               ))}
+            </div>
+
+            {/* Spisak kolačića (iz konfiguracije tracking paketa) */}
+            <div className="mb-12">
+              <h2 className="text-[#1B1B1C] font-semibold mb-3" style={{ ...font, fontSize: 18 }}>
+                Spisak kolačića
+              </h2>
+              <p className="text-[#4B4B4B] leading-relaxed mb-5" style={{ ...font, fontSize: 15 }}>
+                Analitički i marketinški kolačići se postavljaju tek kada ih dozvolite u baneru za kolačiće.
+                Dok ne izaberete, kao i ako ih odbijete, postavlja se samo kolačić koji pamti vaš izbor.
+              </p>
+              <div className="overflow-x-auto border border-[#F0EDE6] rounded-2xl">
+                <table className="w-full text-left" style={{ ...font, fontSize: 13.5 }}>
+                  <thead className="bg-[#F9F6EF] text-[#9D9072]">
+                    <tr>
+                      <th scope="col" className="px-4 py-3 font-semibold">Alat</th>
+                      <th scope="col" className="px-4 py-3 font-semibold">Kategorija</th>
+                      <th scope="col" className="px-4 py-3 font-semibold">Kolačići</th>
+                      <th scope="col" className="px-4 py-3 font-semibold">Svrha</th>
+                      <th scope="col" className="px-4 py-3 font-semibold">Trajanje</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#F0EDE6] text-[#4B4B4B]">
+                    {trackingTools().map((tool) => (
+                      <tr key={tool.name} className="align-top">
+                        <td className="px-4 py-3">
+                          <span className="block font-semibold text-[#1B1B1C]">{tool.name}</span>
+                          <span className="block text-[12.5px] text-[#9D9072]">{tool.provider}</span>
+                        </td>
+                        <td className="px-4 py-3">{tool.category}</td>
+                        <td className="px-4 py-3 font-mono text-[12.5px]">{tool.cookies}</td>
+                        <td className="px-4 py-3">{tool.purpose}</td>
+                        <td className="px-4 py-3 whitespace-nowrap">{tool.retention}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            {/* Promena izbora */}
+            <div className="mb-12 border border-[#F0EDE6] rounded-2xl p-6 bg-[#FDFBF7]">
+              <h2 className="text-[#1B1B1C] font-semibold mb-2" style={{ ...font, fontSize: 18 }}>
+                Promena izbora
+              </h2>
+              <p className="text-[#4B4B4B] leading-relaxed mb-4" style={{ ...font, fontSize: 15 }}>
+                Svoj izbor možete promeniti ili povući u bilo kom trenutku. Kada povučete pristanak, brišemo
+                analitičke i marketinške kolačiće koje možemo da obrišemo iz pregledača.
+              </p>
+              <CookieSettingsButton
+                label="Promeni podešavanja kolačića"
+                className="inline-flex items-center justify-center h-11 px-6 rounded-full border border-[#1B1B1C] text-[#1B1B1C] text-[14px] font-semibold transition-colors hover:bg-[#1B1B1C] hover:text-white cursor-pointer"
+                style={font}
+              />
             </div>
 
             {/* Additional sections */}

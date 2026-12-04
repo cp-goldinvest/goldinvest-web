@@ -2,6 +2,8 @@
 
 import { useState, FormEvent } from "react";
 import { CheckCircle2, Loader2 } from "lucide-react";
+import { buildLeadExtras, HoneypotField, LeadConsentFields, trackLead } from "@/tracking/lead-form";
+import { contactFormType, fallbackPhone } from "@/tracking/tracking.config";
 
 type Field = {
   name: string;
@@ -40,7 +42,7 @@ export function ContactForm() {
     setFields((f) => ({ ...f, [key]: value }));
   }
 
-  async function handleSubmit(e: FormEvent) {
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setStatus("sending");
     setErrorMsg(null);
@@ -48,17 +50,18 @@ export function ContactForm() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(fields),
+        body: JSON.stringify({ ...fields, ...buildLeadExtras(e.currentTarget) }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        setErrorMsg(data?.error || "Greška pri slanju. Pokušajte ponovo.");
+        setErrorMsg(data?.error || `Slanje nije uspelo, pozovite nas na ${fallbackPhone}.`);
         setStatus("error");
         return;
       }
+      trackLead(contactFormType(fields.subject));
       setStatus("sent");
     } catch {
-      setErrorMsg("Greška u komunikaciji. Pokušajte ponovo.");
+      setErrorMsg(`Slanje nije uspelo, pozovite nas na ${fallbackPhone}.`);
       setStatus("error");
     }
   }
@@ -105,7 +108,7 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
+    <form onSubmit={handleSubmit} noValidate className="relative flex flex-col gap-5">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label htmlFor="cf-name" className={labelClass}
@@ -194,6 +197,9 @@ export function ContactForm() {
           style={{ fontFamily: "var(--font-rethink), sans-serif", resize: "vertical" }}
         />
       </div>
+
+      <LeadConsentFields />
+      <HoneypotField />
 
       <button
         type="submit"

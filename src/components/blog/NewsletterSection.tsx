@@ -1,7 +1,9 @@
 "use client";
 
 import { useState, FormEvent } from "react";
+import Link from "next/link";
 import { Loader2, CheckCircle2, ArrowRight } from "lucide-react";
+import { buildAttributionOnly } from "@/tracking/lead-form";
 
 export function NewsletterSection() {
   const [email, setEmail] = useState("");
@@ -17,7 +19,7 @@ export function NewsletterSection() {
       const res = await fetch("/api/newsletter", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, source: "blog" }),
+        body: JSON.stringify({ email, source: "blog", ...buildAttributionOnly() }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
@@ -141,7 +143,10 @@ export function NewsletterSection() {
             className="mt-4 text-[11.5px] text-[#BDBDBD]"
             style={{ fontFamily: "var(--font-rethink), sans-serif" }}
           >
-            Bez spama. Odjava jednim klikom u svakom trenutku.
+            Bez spama. Odjava jednim klikom u svakom trenutku.{" "}
+            <Link href="/politika-privatnosti" className="underline underline-offset-2 hover:text-[#9D9072]">
+              Politika privatnosti
+            </Link>
           </p>
         )}
       </div>

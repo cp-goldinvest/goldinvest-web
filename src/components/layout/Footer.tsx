@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { MapPin, Phone, Mail, Facebook, Instagram, Linkedin } from "lucide-react";
 import { GoldInvestLogo } from "@/components/ui/GoldInvestLogo";
+import { CookieSettingsButton } from "@/tracking/consent-banner";
 
 const PRODUCTS = [
   { label: "Zlatne poluge", href: "/kategorija/zlatne-poluge" },
@@ -142,7 +143,7 @@ export function Footer() {
           <p style={{ fontFamily: "var(--font-rethink), sans-serif", fontWeight: 400, fontSize: 14, lineHeight: "1.429em", color: "#6A7282" }}>
             © {new Date().getFullYear()} Gold Invest. Sva prava zadržana.
           </p>
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             {[
               { label: "Uslovi korišćenja", href: "/uslovi-koriscenja" },
               { label: "Politika privatnosti", href: "/politika-privatnosti" },
@@ -157,6 +158,10 @@ export function Footer() {
                 {item.label}
               </Link>
             ))}
+            <CookieSettingsButton
+              className="hover:text-white transition-colors cursor-pointer"
+              style={{ fontFamily: "var(--font-rethink), sans-serif", fontWeight: 400, fontSize: 14, lineHeight: "1.429em", color: "#6A7282" }}
+            />
           </div>
         </div>
 

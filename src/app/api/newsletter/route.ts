@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { createServiceClient } from "@/lib/supabase/server";
+import { cleanAttribution, describeSource, testPrefix } from "@/tracking/server";
 
 export const dynamic = "force-dynamic";
 
@@ -15,7 +16,7 @@ function escapeHtml(s: string) {
     .replace(/'/g, "&#39;");
 }
 
-async function sendAdminNotification(email: string, source: string) {
+async function sendAdminNotification(email: string, source: string, visitSource: string | null) {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) return;
 
@@ -27,12 +28,13 @@ async function sendAdminNotification(email: string, source: string) {
     await resend.emails.send({
       from: mailFrom,
       to: mailTo,
-      subject: `[Newsletter] Nova pretplata — ${email}`,
+      subject: `${testPrefix()}[Newsletter] Nova pretplata - ${email}`,
       html: `
         <h2 style="font-family:sans-serif;margin:0 0 12px">Nova newsletter pretplata</h2>
         <table style="font-family:sans-serif;border-collapse:collapse">
           <tr><td style="padding:4px 12px 4px 0;color:#666">Email:</td><td><strong>${escapeHtml(email)}</strong></td></tr>
           <tr><td style="padding:4px 12px 4px 0;color:#666">Izvor:</td><td>${escapeHtml(source)}</td></tr>
+          ${visitSource ? `<tr><td style="padding:4px 12px 4px 0;color:#666">Izvor posete:</td><td>${escapeHtml(visitSource)}</td></tr>` : ""}
         </table>
       `,
     });
@@ -42,7 +44,7 @@ async function sendAdminNotification(email: string, source: string) {
 }
 
 export async function POST(request: Request) {
-  let body: { email?: string; source?: string };
+  let body: { email?: string; source?: string; attribution?: unknown };
   try {
     body = await request.json();
   } catch {
@@ -85,7 +87,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Greška pri prijavi. Pokušajte ponovo." }, { status: 500 });
   }
 
-  await sendAdminNotification(email, source);
+  await sendAdminNotification(email, source, describeSource(cleanAttribution(body.attribution)));
 
   return NextResponse.json({ ok: true }, { status: 201 });
 }
